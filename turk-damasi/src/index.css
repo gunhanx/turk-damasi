@@ -1,0 +1,256 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at top, #3b3b52 0%, #1f1f2e 35%, #111 100%);
+  color: white;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 28px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 42px;
+  letter-spacing: 1px;
+}
+
+.top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.status-card,
+.score-board {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.status-card {
+  flex: 1;
+  min-width: 240px;
+}
+
+.status-card h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.score-board {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.score {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: bold;
+  min-width: 120px;
+  text-align: center;
+}
+
+.white-score {
+  background: #f5f5f5;
+  color: #222;
+}
+
+.black-score {
+  background: #111;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+.board-wrapper {
+  padding: 14px;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 70px);
+  grid-template-rows: repeat(8, 70px);
+  border: 5px solid #2c1d12;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.square {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.square:hover {
+  transform: scale(0.98);
+}
+
+.light {
+  background-color: #f0d9b5;
+}
+
+.dark {
+  background-color: #b58863;
+}
+
+.piece {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.piece:hover {
+  transform: scale(1.05);
+}
+
+.white {
+  background: linear-gradient(145deg, #ffffff, #dddddd);
+  border: 2px solid #b0b0b0;
+  color: #222;
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.9),
+    0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.black {
+  background: linear-gradient(145deg, #2b2b2b, #050505);
+  border: 2px solid #555;
+  color: #fff;
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.08),
+    0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.king {
+  font-size: 28px;
+  box-shadow:
+    0 0 0 3px gold inset,
+    0 4px 12px rgba(255, 215, 0, 0.25);
+  font-weight: bold;
+}
+
+.selected {
+  outline: 4px solid #ffd84d;
+  outline-offset: -4px;
+}
+
+.valid-move {
+  box-shadow: inset 0 0 0 4px #32cd32;
+}
+
+.capture-move {
+  box-shadow: inset 0 0 0 4px crimson;
+}
+
+.reset-button {
+  margin-top: 24px;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  background: linear-gradient(145deg, #f0d9b5, #d8b98a);
+  color: #222;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.reset-button:hover {
+  transform: translateY(-2px);
+  opacity: 0.96;
+}
+
+.reset-button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 720px) {
+  .game-container {
+    padding: 18px;
+  }
+
+  .title {
+    font-size: 32px;
+    text-align: center;
+  }
+
+  .board {
+    grid-template-columns: repeat(8, 42px);
+    grid-template-rows: repeat(8, 42px);
+  }
+
+  .square {
+    width: 42px;
+    height: 42px;
+  }
+
+  .piece {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+
+  .king {
+    font-size: 18px;
+  }
+
+  .status-card h2 {
+    font-size: 18px;
+  }
+
+  .score {
+    min-width: 100px;
+    font-size: 14px;
+  }
+}
